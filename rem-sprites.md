@@ -1,49 +1,49 @@
 ```scss
 @import "compass";
-/**
- * 计算宽度
- * @param  {url} $map       合成后图片的url
- * @param  {图片名称} $item:null 指定图片的名称
- * @param  {Number} $rem-base: $rem-base     合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @return {Number}            转换后值
- */
-@function calc-width($map, $item:null, $rem-base: $rem-base) {
+// *
+//  * 计算宽度
+//  * @param  {url} $map       合成后图片的url
+//  * @param  {图片名称} $item:null 指定图片的名称
+//  * @param  {Number} $base-value: $rem-base     合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @return {Number}            转换后值
+ 
+@function calc-width($map, $item:null, $base-value: $rem-base) {
     @if $item {
-        @return rem-calc(sprite-width($map, $item), $rem-base);
+        @return rem-calc(sprite-width($map, $item), $base-value);
     }
     @else {
-        @return rem-calc(sprite-width($map), $rem-base);
+        @return rem-calc(sprite-width($map), $base-value);
     }
 }
 
-/**
- * 计算高度
- * @param  {url} $map       合成后图片的url
- * @param  {图片名称} $item:null 指定图片的名称
- * @param  {Number} $rem-base: $rem-base     合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @return {Number}            转换后值
- */
-@function calc-height($map, $item:null, $rem-base: $rem-base) {
+// *
+//  * 计算高度
+//  * @param  {url} $map       合成后图片的url
+//  * @param  {图片名称} $item:null 指定图片的名称
+//  * @param  {Number} $base-value: $rem-base     合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @return {Number}            转换后值
+ 
+@function calc-height($map, $item:null, $base-value: $rem-base) {
     @if $item {
-        @return rem-calc(sprite-height($map, $item), $rem-base);
+        @return rem-calc(sprite-height($map, $item), $base-value);
     }
     @else {
-        @return rem-calc(sprite-height($map), $rem-base);
+        @return rem-calc(sprite-height($map), $base-value);
     }
 }
 
 $sprites:() !default;
 $lists:() !default;
-/**
- * 单个合图引用私有mixin
- * @param  {url} $map                合图后的返回的url
- * @param  {图片名称} $name           指定图片的名称
- * @param  {Boolean} $dimensions:true    指定是否输出width和height
- * @param  {Boolean} $active:false       指定是否添加点击状态
- * @param  {Number} $rem-base:$rem-base 合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @param  {Boolean} $line-image:false   指定图片引用是否采用base,默认为false
- * @return {无}                 
- */
+// *
+//  * 单个合图引用私有mixin
+//  * @param  {url} $map                合图后的返回的url
+//  * @param  {图片名称} $name           指定图片的名称
+//  * @param  {Boolean} $dimensions:true    指定是否输出width和height
+//  * @param  {Boolean} $active:false       指定是否添加点击状态
+//  * @param  {Number} $rem-base:$rem-base 合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @param  {Boolean} $line-image:false   指定图片引用是否采用base,默认为false
+//  * @return {无}                 
+ 
 @mixin _rem-sprite($map, $name, $dimensions:true, $active:false, $rem-base:$rem-base,$line-image:false) {
     $dir-name: sprite-map-name($map);
     $my-args: ($dir-name);
@@ -61,7 +61,7 @@ $lists:() !default;
                 @if $iconPosYInSprite !=0 {
                     $iconPosYInSprite: $iconPosYInSprite / (sprite-height($map, $name) - sprite-height($map)) * 100%;
                 }
-                $lists: map-merge($lists, (#{$my-args}-size: calc-width($map) calc-height($map))) !global;
+                $lists: map-merge($lists, (#{$my-args}-size: calc-width($map,$base-value: $rem-base) calc-height($map,$base-value: $rem-base))) !global;
                 $lists: map-merge($lists, (#{$my-args+"-"+$name}: ( name: $name, width: calc-width($map, $name, $rem-base), height: calc-height($map, $name, $rem-base), position: $iconPosXInSprite $iconPosYInSprite))) !global;
             }
             %#{$my-args} {
@@ -122,17 +122,17 @@ $lists:() !default;
         }
     }
 }
-/**
- * 合成图片多个引用的私有方法
- * @param  {url} $map                                 合图后的返回的url
- * @param  {Boolean} $dimensions:true                     指定是否输出width和height
- * @param  {Boolean} $active:true                         指定是否添加点击状态
- * @param  {String} $pre-name:null                       class的前缀，默认根据文件夹名称
- * @param  {String} $separator:$default-sprite-separator class中间的连接符
- * @param  {Number} $rem-base:$rem-base                  合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @param  {Boolean} $line-image:false                    指定图片引用是否采用base,默认为false
- * @return {无}                                      
- */
+// *
+//  * 合成图片多个引用的私有方法
+//  * @param  {url} $map                                 合图后的返回的url
+//  * @param  {Boolean} $dimensions:true                     指定是否输出width和height
+//  * @param  {Boolean} $active:true                         指定是否添加点击状态
+//  * @param  {String} $pre-name:null                       class的前缀，默认根据文件夹名称
+//  * @param  {String} $separator:$default-sprite-separator class中间的连接符
+//  * @param  {Number} $rem-base:$rem-base                  合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @param  {Boolean} $line-image:false                    指定图片引用是否采用base,默认为false
+//  * @return {无}                                      
+ 
 @mixin _rem-sprites($map, $dimensions:true, $active:true, $pre-name:null, $separator:$default-sprite-separator, $rem-base:$rem-base, $line-image:false) {
     $names: sprite-names($map);
     $dir-name: $pre-name or sprite-map-name($map);
@@ -143,17 +143,17 @@ $lists:() !default;
     }
 }
 
-/**
- * 公有单个合图图片的引用mixin
- * @param  {String} $dir-name:null      要合成图片的本地地址
- * @param  {图片名称} $name:null          指定图片的名称
- * @param  {Boolean} $dimensions:true    指定是否输出width和height
- * @param  {Boolean} $active:true        指定是否添加点击状态
- * @param  {Number} $rem-base:$rem-base 合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @param  {Number} $spacing:           0px           合成图片之间的间隔，默认为“0px”
- * @param  {Boolean} $line-image:false   指定图片引用是否采用base,默认为false
- * @return {无}                     
- */
+// *
+//  * 公有单个合图图片的引用mixin
+//  * @param  {String} $dir-name:null      要合成图片的本地地址
+//  * @param  {图片名称} $name:null          指定图片的名称
+//  * @param  {Boolean} $dimensions:true    指定是否输出width和height
+//  * @param  {Boolean} $active:true        指定是否添加点击状态
+//  * @param  {Number} $rem-base:$rem-base 合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @param  {Number} $spacing:           0px           合成图片之间的间隔，默认为“0px”
+//  * @param  {Boolean} $line-image:false   指定图片引用是否采用base,默认为false
+//  * @return {无}                     
+ 
 @mixin rem-sprite($dir-name:null, $name:null, $dimensions:true, $active:true, $rem-base:$rem-base, $spacing: 0px, $line-image:false) {
     $map: null;
     @if $dir-name !=null and type-of($dir-name)==string {
@@ -170,18 +170,18 @@ $lists:() !default;
     }
 }
 
-/**
- * 公有多个合图图片的引用mixin
- * @param  {String} $dir-name:null                       要合成图片的本地地址
- * @param  {Boolean} $dimensions:true                     指定是否输出width和height
- * @param  {Boolean} $active:true                         指定是否添加点击状态
- * @param  {String} $pre-name:null                       class的前缀，默认根据文件夹名称
- * @param  {String} $separator:$default-sprite-separator class中间的连接符,默认“-”
- * @param  {Number} $rem-base:$rem-base                  合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
- * @param  {Number} $spacing:                            0px           合成图片之间的间隔，默认为“0px”
- * @param  {Boolean} $line-image:false                    指定图片引用是否采用base,默认为false
- * @return {无}                                     
- */
+// *
+//  * 公有多个合图图片的引用mixin
+//  * @param  {String} $dir-name:null                       要合成图片的本地地址
+//  * @param  {Boolean} $dimensions:true                     指定是否输出width和height
+//  * @param  {Boolean} $active:true                         指定是否添加点击状态
+//  * @param  {String} $pre-name:null                       class的前缀，默认根据文件夹名称
+//  * @param  {String} $separator:$default-sprite-separator class中间的连接符,默认“-”
+//  * @param  {Number} $rem-base:$rem-base                  合图使用的计算基数，可以根据字体大小也可以根据设计稿尺寸设定
+//  * @param  {Number} $spacing:                            0px           合成图片之间的间隔，默认为“0px”
+//  * @param  {Boolean} $line-image:false                    指定图片引用是否采用base,默认为false
+//  * @return {无}                                     
+ 
 @mixin rem-sprites($dir-name:null, $dimensions:true, $active:true, $pre-name:null, $separator:$default-sprite-separator, $rem-base:$rem-base, $spacing: 0px, $line-image:false) {
     $map: null;
     @if $dir-name !=null and type-of($dir-name)==string {
